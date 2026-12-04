@@ -1,0 +1,812 @@
+
+/* =========================================
+   MÉMOIRE 2046 — CINEMATIC DESIGN SYSTEM
+   ========================================= */
+
+:root {
+  --void: #050711;
+  --archive: #111b30;
+  --memory: #63f5de;
+  --humanity: #e8bb79;
+  --light: #f1f5f9;
+  --muted: #9ba9c0;
+
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #050711;
+}
+
+/* =========================================
+   CINEMATIC BACKGROUNDS
+   ========================================= */
+
+.experience,
+.museum {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(46, 86, 160, 0.16),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      rgba(46, 180, 165, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(113, 70, 165, 0.09),
+      transparent 40%
+    ),
+    #050711;
+}
+
+.experience::before,
+.museum::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background-image:
+    radial-gradient(1px 1px at 12px 32px, #fff 50%, transparent),
+    radial-gradient(1px 1px at 92px 83px, #fff 50%, transparent),
+    radial-gradient(1px 1px at 150px 20px, #63f5de 50%, transparent),
+    radial-gradient(1px 1px at 210px 140px, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 270px 100px, #e8bb79 50%, transparent);
+
+  background-size:
+    337px 291px,
+    287px 343px,
+    491px 293px,
+    389px 413px,
+    571px 419px;
+
+  opacity: 0.28;
+}
+
+/* Film-like atmospheric glow */
+
+.experience::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: min(750px, 100%);
+  height: 600px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(55, 215, 196, 0.09),
+    transparent 65%
+  );
+}
+
+.background-grid {
+  opacity: 0.55;
+  background-size: 65px 65px;
+}
+
+/* =========================================
+   HEADER AND FOOTER
+   ========================================= */
+
+.system-header,
+.museum-header {
+  padding: 17px 22px;
+
+  border: 1px solid rgba(175, 215, 255, 0.09);
+  background: rgba(14, 21, 36, 0.6);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+}
+
+.signal {
+  color: #e8bb79;
+  text-shadow: 0 0 18px #e8bb7940;
+}
+
+.signal svg {
+  animation: signal-pulse 2.5s ease-in-out infinite;
+}
+
+.system-footer,
+.museum-footer {
+  opacity: 0.75;
+  letter-spacing: 2px;
+}
+
+@keyframes signal-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   OPENING SCREEN
+   ========================================= */
+
+.intro {
+  padding: 38px 0;
+}
+
+.intro h1 {
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  margin: 20px 0;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #b6c5df
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro h1 span {
+  color: #63f5de;
+  text-shadow:
+    0 0 25px rgba(99, 245, 222, 0.2),
+    0 0 75px rgba(99, 245, 222, 0.15);
+}
+
+.eyebrow {
+  color: #e8bb79;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+.tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  color: #d7e0ed;
+  letter-spacing: 0.5px;
+  margin: 8px 0;
+}
+
+.description {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #9ba9c0;
+}
+
+/* =========================================
+   THE TEMPORAL PORTAL
+   ========================================= */
+
+.memory-core {
+  width: min(320px, 80vw);
+  height: min(320px, 80vw);
+  margin-bottom: 12px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #63f5de13,
+    transparent 65%
+  );
+
+  filter: drop-shadow(
+    0 0 28px rgba(99, 245, 222, 0.14)
+  );
+}
+
+.memory-core::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    from 20deg,
+    transparent,
+    #63f5de05,
+    #63f5de30,
+    transparent 35%,
+    #e8bb7925,
+    transparent 70%
+  );
+
+  animation: rotate 22s linear infinite;
+}
+
+.memory-core::after {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #63f5de35,
+    transparent 70%
+  );
+
+  animation: portal-glow 4s ease-in-out infinite;
+}
+
+.orbit-1 {
+  inset: 5px;
+  border: 1px dashed #63f5de75;
+}
+
+.orbit-2 {
+  inset: 24px;
+  border: 1px solid #63f5de25;
+  border-top: 3px solid #63f5de;
+  border-bottom: 3px solid #63f5de;
+
+  box-shadow:
+    0 0 20px #63f5de18,
+    inset 0 0 20px #63f5de10;
+}
+
+.orbit-3 {
+  inset: 55px;
+
+  border: 2px solid transparent;
+  border-left-color: #e8bb79;
+  border-right-color: #e8bb79;
+
+  animation: rotate 10s linear infinite reverse;
+}
+
+.core {
+  position: relative;
+  z-index: 2;
+  width: 90px;
+  height: 90px;
+  border-radius: 18px;
+
+  border: 1px solid #63f5de;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 245, 222, 0.22),
+    rgba(99, 245, 222, 0.02)
+  );
+
+  box-shadow:
+    0 0 20px #63f5de50,
+    0 0 75px #63f5de25,
+    inset 0 0 30px #63f5de30;
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border: 1px solid #e8bb7970;
+  border-radius: 8px;
+}
+
+@keyframes portal-glow {
+  50% {
+    opacity: 0.5;
+    scale: 1.2;
+  }
+}
+
+/* =========================================
+   PREMIUM BUTTONS
+   ========================================= */
+
+.primary-button {
+  position: relative;
+  overflow: hidden;
+  padding: 19px 32px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    110deg,
+    #63f5de,
+    #8ff9e9
+  );
+
+  color: #071813;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  box-shadow: 0 8px 35px #63f5de20;
+
+  transition:
+    transform 250ms,
+    box-shadow 250ms;
+}
+
+.primary-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-130%) skewX(-20deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff70,
+    transparent
+  );
+
+  animation: button-sheen 6s infinite;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 55px #63f5de45;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+@keyframes button-sheen {
+  0%, 65% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+
+  85%, 100% {
+    transform: translateX(130%) skewX(-20deg);
+  }
+}
+
+/* =========================================
+   ARCHIVE INTEGRITY INDICATOR
+   ========================================= */
+
+.archive-status {
+  padding: 18px 23px;
+  border: 1px solid #ffffff0d;
+  border-radius: 12px;
+  background: rgba(14, 23, 39, 0.5);
+}
+
+.progress-track,
+.museum-progress-track {
+  height: 5px;
+  background: #ffffff0d;
+}
+
+.progress-fill,
+.museum-progress-fill {
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #298d85,
+    #63f5de
+  );
+
+  box-shadow: 0 0 20px #63f5de70;
+}
+
+/* =========================================
+   MUSEUM HEADER
+   ========================================= */
+
+.museum-heading {
+  margin: 40px auto 20px;
+}
+
+.museum-heading h1 {
+  font-size: clamp(2rem, 4.8vw, 4.5rem);
+  margin: 15px 0;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+
+  background: linear-gradient(
+    110deg,
+    #fff,
+    #a9becb
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.museum-eyebrow {
+  color: #e8bb79;
+  letter-spacing: 4px;
+}
+
+.museum-counter {
+  border: 1px solid #63f5de25;
+  background: #63f5de09;
+  padding: 9px 15px;
+  border-radius: 999px;
+}
+
+.museum-back {
+  transition: color 200ms;
+}
+
+.museum-back:hover {
+  color: #63f5de;
+}
+
+/* =========================================
+   THE CELESTIAL MAP
+   ========================================= */
+
+.constellation {
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #63f5de08,
+      transparent 65%
+    );
+
+  box-shadow: inset 0 0 90px #7586c008;
+}
+
+.central-core {
+  width: clamp(82px, 16vw, 132px);
+  border: 1px solid #63f5de70;
+
+  background: radial-gradient(
+    circle at 35% 25%,
+    #1d5558,
+    #0c252f 65%,
+    #080e19
+  );
+
+  box-shadow:
+    0 0 25px #63f5de25,
+    0 0 80px #63f5de18,
+    inset 0 0 30px #63f5de20;
+}
+
+.central-core::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+
+  border: 1px dashed #63f5de45;
+  border-radius: 50%;
+
+  animation: rotate 30s linear infinite;
+}
+
+.central-core::after {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border: 1px solid #63f5de12;
+  border-radius: 50%;
+}
+
+.central-core strong {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* =========================================
+   PLANET-LIKE MEMORY NODES
+   ========================================= */
+
+.memory-node {
+  width: 80px;
+  height: 80px;
+}
+
+.node-ring {
+  width: 66px;
+  height: 66px;
+  border: 1px solid var(--node-color);
+
+  background: radial-gradient(
+    circle,
+    color-mix(
+      in srgb,
+      var(--node-color) 5%,
+      transparent
+    ),
+    transparent 70%
+  );
+
+  transition:
+    transform 300ms,
+    box-shadow 300ms,
+    opacity 300ms;
+}
+
+.node-ring::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed var(--node-color);
+  border-radius: 50%;
+  opacity: 0.25;
+
+  animation: rotate 25s linear infinite;
+}
+
+.node-light {
+  width: 28px;
+  height: 28px;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff,
+    var(--node-color) 35%,
+    #101b2d 95%
+  );
+
+  box-shadow:
+    0 0 15px var(--node-color),
+    0 0 45px color-mix(
+      in srgb,
+      var(--node-color) 30%,
+      transparent
+    );
+}
+
+.memory-node.active .node-ring {
+  transform: scale(1.15);
+  opacity: 1;
+  box-shadow: 0 0 20px var(--node-color);
+}
+
+.memory-node.restored .node-light {
+  width: 34px;
+  height: 34px;
+  background: var(--node-color);
+}
+
+.node-label {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px var(--node-color);
+}
+
+/* =========================================
+   GLASS EXHIBITION PANEL
+   ========================================= */
+
+.museum-panel {
+  position: relative;
+
+  padding: clamp(22px, 3vw, 38px);
+  border-radius: 24px;
+  border: 1px solid #c2dbff18;
+
+  background: linear-gradient(
+    140deg,
+    rgba(24, 35, 58, 0.85),
+    rgba(8, 14, 26, 0.9)
+  );
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 30px 80px #00000040,
+    inset 0 1px 0 #ffffff08;
+}
+
+.museum-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #63f5de90,
+    transparent
+  );
+}
+
+.room-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--room-color) 30%,
+      transparent
+    );
+
+  background: color-mix(
+    in srgb,
+    var(--room-color) 6%,
+    transparent
+  );
+
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.room-details h2 {
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  letter-spacing: -2px;
+  line-height: 1;
+
+  text-shadow: 0 0 35px
+    color-mix(
+      in srgb,
+      var(--room-color) 25%,
+      transparent
+    );
+}
+
+.room-details h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #e0e8f5;
+}
+
+.room-description {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.restore-button {
+  border-radius: 12px;
+  padding: 17px 20px;
+
+  box-shadow: 0 6px 25px
+    color-mix(
+      in srgb,
+      var(--room-color) 15%,
+      transparent
+    );
+
+  transition:
+    transform 250ms,
+    box-shadow 250ms;
+}
+
+.restore-button:not(:disabled):hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 40px
+    color-mix(
+      in srgb,
+      var(--room-color) 35%,
+      transparent
+    );
+}
+
+/* =========================================
+   SECRET ROOM
+   ========================================= */
+
+.secret-room {
+  border-radius: 14px;
+  padding: 20px;
+  background: #ffffff03;
+
+  transition:
+    border-color 500ms,
+    background 500ms;
+}
+
+.secret-room.unlocked {
+  border: 1px solid #e8bb7960;
+
+  background: linear-gradient(
+    120deg,
+    #e8bb7912,
+    #e8bb7903
+  );
+
+  color: #e8bb79;
+
+  box-shadow: 0 0 30px #e8bb7910;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+  .experience,
+  .museum {
+    padding: 16px;
+  }
+
+  .memory-core {
+    width: 240px;
+    height: 240px;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+  }
+
+  .eyebrow,
+  .museum-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .primary-button {
+    width: 100%;
+    padding: 16px;
+    font-size: 11px;
+  }
+
+  .system-header,
+  .museum-header {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .memory-node {
+    width: 60px;
+    height: 60px;
+  }
+
+  .node-ring {
+    width: 44px;
+    height: 44px;
+  }
+
+  .node-light {
+    width: 20px;
+    height: 20px;
+  }
+
+  .memory-node.restored .node-light {
+    width: 26px;
+    height: 26px;
+  }
+
+  .node-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .central-core strong {
+    font-size: 17px;
+  }
+
+  .central-core::after {
+    inset: -15px;
+  }
+
+  .museum-panel {
+    border-radius: 18px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

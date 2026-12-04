@@ -1,0 +1,591 @@
+
+/* =========================================
+   MÉMOIRE 2046
+   CINEMATIC ANIMATION ENGINE
+   ========================================= */
+
+/* 01 — Cinematic entrance */
+
+.atlas-header {
+  animation: temporalReveal 0.9s ease both;
+}
+
+.atlas-heading {
+  animation: temporalReveal 1.2s 0.15s ease both;
+}
+
+.atlas-observatory {
+  animation: observatoryReveal 1.6s 0.3s ease both;
+}
+
+.atlas-catalogue {
+  animation: panelReveal 1.2s 0.5s ease both;
+}
+
+.atlas-timeline {
+  animation: temporalReveal 1s 0.8s ease both;
+}
+
+.atlas-bottom {
+  animation: temporalReveal 1s 1s ease both;
+}
+
+@keyframes temporalReveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+@keyframes observatoryReveal {
+  from {
+    opacity: 0;
+    scale: 0.88;
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    translate: 30px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 02 — Breathing atmosphere */
+
+.atlas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      color-mix(
+        in srgb,
+        var(--accent) 10%,
+        transparent
+      ),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 80% 60%,
+      #565b9b15,
+      transparent 40%
+    );
+
+  animation: atmosphericBreathing
+    14s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphericBreathing {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* 03 — Living central capsule */
+
+.atlas-origin {
+  animation: centralHeartbeat
+    4s ease-in-out infinite;
+}
+
+@keyframes centralHeartbeat {
+  0%, 100% {
+    box-shadow:
+      0 0 0 7px #c9ad7910,
+      0 0 0 13px #c9ad7908,
+      0 0 35px #c9ad7915;
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 10px #c9ad7920,
+      0 0 0 19px #c9ad7908,
+      0 0 65px #c9ad7940;
+  }
+}
+
+.atlas-origin::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid #e4c38b80;
+  border-radius: 50%;
+  pointer-events: none;
+
+  animation: temporalWave 4s ease-out infinite;
+}
+
+@keyframes temporalWave {
+  from {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.atlas-origin > svg {
+  animation: cosmicRotation 18s linear infinite;
+}
+
+@keyframes cosmicRotation {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* 04 — Rotating celestial engravings */
+
+.atlas-dial::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    #c9ad7940 0deg 0.25deg,
+    transparent 0.25deg 7.5deg
+  );
+
+  mask-image: radial-gradient(
+    circle,
+    transparent 68%,
+    black 68.5%,
+    black 70%,
+    transparent 70.5%
+  );
+
+  animation: cosmicRotation 120s linear infinite;
+}
+
+.atlas-dial::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  pointer-events: none;
+
+  border: 1px solid #c9ad7910;
+  border-top-color: #c9ad7980;
+  border-bottom-color: #c9ad7940;
+
+  animation: cosmicRotation
+    35s linear infinite reverse;
+}
+
+/* 05 — Floating artifacts */
+
+.atlas-medallion {
+  animation: artifactFloat
+    5s ease-in-out infinite;
+}
+
+.atlas-artifact:nth-of-type(2) .atlas-medallion {
+  animation-delay: -0.8s;
+}
+
+.atlas-artifact:nth-of-type(3) .atlas-medallion {
+  animation-delay: -1.7s;
+}
+
+.atlas-artifact:nth-of-type(4) .atlas-medallion {
+  animation-delay: -2.5s;
+}
+
+.atlas-artifact:nth-of-type(5) .atlas-medallion {
+  animation-delay: -3.3s;
+}
+
+.atlas-artifact:nth-of-type(6) .atlas-medallion {
+  animation-delay: -4.1s;
+}
+
+@keyframes artifactFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* Rotating rings around every artifact */
+
+.atlas-medallion::after {
+  animation: cosmicRotation
+    16s linear infinite;
+}
+
+/* Active memory aura */
+
+.atlas-artifact.is-active .atlas-medallion {
+  animation:
+    artifactFloat 5s ease-in-out infinite,
+    activeAura 2.8s ease-in-out infinite;
+}
+
+@keyframes activeAura {
+  0%, 100% {
+    box-shadow:
+      0 0 0 5px #c9ad7910,
+      0 0 18px var(--artifact-color);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 9px #c9ad7910,
+      0 0 42px var(--artifact-color);
+  }
+}
+
+/* 06 — Holographic artifact scanning */
+
+.atlas-artwork::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+
+  inset: 0;
+  height: 40%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(
+      in srgb,
+      var(--accent) 14%,
+      transparent
+    ),
+    color-mix(
+      in srgb,
+      var(--accent) 65%,
+      transparent
+    ) 98%,
+    transparent
+  );
+
+  animation: holographicScan
+    6s ease-in-out infinite;
+}
+
+@keyframes holographicScan {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(350%);
+    opacity: 0;
+  }
+}
+
+.atlas-artwork-icon {
+  animation: hologramFloat
+    5s ease-in-out infinite;
+}
+
+@keyframes hologramFloat {
+  0%, 100% {
+    translate: 0 0;
+    rotate: -3deg;
+  }
+
+  50% {
+    translate: 0 -9px;
+    rotate: 3deg;
+  }
+}
+
+.atlas-artwork-year {
+  animation: historicalEcho
+    6s ease-in-out infinite;
+}
+
+@keyframes historicalEcho {
+  0%, 100% {
+    opacity: 0.08;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* 07 — Animated catalogue border */
+
+.atlas-catalogue {
+  position: relative;
+}
+
+.atlas-catalogue::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+
+  animation: catalogueLight
+    4s ease-in-out infinite;
+}
+
+@keyframes catalogueLight {
+  0%, 100% {
+    opacity: 0.3;
+    scale: 0.7 1;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+
+/* 08 — Button energy reflection */
+
+.atlas-restore {
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-restore::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    #ffffff55 50%,
+    transparent 70%
+  );
+
+  animation: energyReflection
+    5s ease-in-out infinite;
+}
+
+@keyframes energyReflection {
+  0%, 55% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.atlas-restore:disabled::after {
+  animation: none;
+  display: none;
+}
+
+.atlas-restore:not(:disabled):hover svg {
+  animation: arrowImpulse 0.9s ease-in-out infinite;
+}
+
+@keyframes arrowImpulse {
+  50% {
+    translate: 4px 0;
+  }
+}
+
+/* 09 — Timeline heartbeat */
+
+.atlas-timeline button.is-current
+.atlas-timeline-point {
+  animation: timelineHeartbeat
+    2.5s ease-in-out infinite;
+}
+
+@keyframes timelineHeartbeat {
+  0%, 100% {
+    box-shadow: 0 0 0 0 #c9ad7950;
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px #c9ad7900;
+  }
+}
+
+/* 10 — Restoration feedback */
+
+.atlas-check {
+  animation: memoryRecovered
+    0.65s cubic-bezier(.2, 1.5, .5, 1) both;
+}
+
+@keyframes memoryRecovered {
+  0% {
+    scale: 0;
+    opacity: 0;
+    rotate: -90deg;
+  }
+
+  70% {
+    scale: 1.3;
+  }
+
+  100% {
+    scale: 1;
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+
+/* 11 — Energy moving through progress bar */
+
+.atlas-progress-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-progress-track > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-progress-track > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff90,
+    transparent
+  );
+
+  animation: energyReflection
+    3s linear infinite;
+}
+
+/* 12 — Secret room awakening */
+
+.atlas-secret.is-unlocked {
+  animation:
+    secretReveal 1s ease both,
+    secretBreathing 4s 1s ease-in-out infinite;
+}
+
+@keyframes secretReveal {
+  0% {
+    opacity: 0.4;
+    filter: brightness(1);
+  }
+
+  40% {
+    filter: brightness(1.7);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes secretBreathing {
+  0%, 100% {
+    box-shadow: 0 0 10px #e4c38b10;
+  }
+
+  50% {
+    box-shadow: 0 0 35px #e4c38b35;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas,
+  .atlas *,
+  .atlas *::before,
+  .atlas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-energy-particle {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-orbital-particle {
+    display: none;
+  }
+}
+.restoration-burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.restoration-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .restoration-burst {
+    display: none;
+  }
+}

@@ -1,0 +1,1088 @@
+
+/* ========================================
+   MÉMOIRE 2046 — LABORATOIRE MOBILIS
+   ======================================== */
+
+.mobilis-dialog {
+  --lab-gold: #e4c38b;
+  --lab-green: #8cddd0;
+  --lab-text: #eee7db;
+
+  width: min(1320px, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  padding: 0;
+
+  color: var(--lab-text);
+  background: #090e17;
+
+  border: 1px solid #c9ad7950;
+  border-radius: 18px;
+
+  overflow: auto;
+
+  box-shadow:
+    0 30px 100px #00000090,
+    0 0 60px #e4c38b0d;
+}
+
+.mobilis-dialog[open] {
+  animation: lab-open 0.65s ease both;
+}
+
+.mobilis-dialog::backdrop {
+  background: #03060bce;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes lab-open {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+    scale: .96;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.mobilis-lab {
+  padding: clamp(18px, 3vw, 36px);
+
+  background:
+    radial-gradient(
+      ellipse at 20% 60%,
+      #13333445,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 90% 0%,
+      #41476820,
+      transparent 40%
+    ),
+    #090e17;
+}
+
+/* Header */
+
+.mobilis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e4c38b25;
+}
+
+.mobilis-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--lab-gold);
+}
+
+.mobilis-identity strong {
+  display: block;
+  font: 11px monospace;
+  letter-spacing: 2px;
+}
+
+.mobilis-identity small {
+  color: #8d99ad;
+  font: 10px monospace;
+}
+
+.mobilis-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font: 9px monospace;
+  letter-spacing: 1px;
+  color: var(--lab-gold);
+}
+
+.mobilis-status span {
+  width: 7px;
+  height: 7px;
+
+  background: currentColor;
+  border-radius: 50%;
+
+  box-shadow: 0 0 11px currentColor;
+  animation: lab-pulse 2s infinite;
+}
+
+.mobilis-status.online {
+  color: var(--lab-green);
+}
+
+.mobilis-close {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  background: transparent;
+  color: #e7e9f0;
+}
+
+.mobilis-close:hover {
+  border-color: var(--lab-gold);
+  color: var(--lab-gold);
+}
+
+/* Editorial heading */
+
+.mobilis-heading {
+  padding: 25px 0 30px;
+}
+
+.mobilis-heading > p:first-child {
+  color: var(--lab-gold);
+  font: 10px monospace;
+  letter-spacing: 3px;
+}
+
+.mobilis-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.mobilis-heading h1 em {
+  color: var(--lab-gold);
+  font-weight: 400;
+}
+
+.mobilis-heading > p:last-child {
+  color: #9ba8bb;
+  line-height: 1.7;
+  max-width: 680px;
+  font-size: 14px;
+}
+
+.mobilis-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  gap: 25px;
+  align-items: start;
+}
+
+/* ========================================
+   RECONSTRUCTION CHAMBER
+   ======================================== */
+
+.mobilis-chamber {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+
+  border: 1px solid #c9ad7935;
+  border-radius: 4px;
+
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    #17303a55,
+    #080d16 70%
+  );
+
+  overflow: hidden;
+}
+
+.mobilis-chamber-label,
+.mobilis-chamber-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 18px;
+
+  font: 9px monospace;
+  letter-spacing: 1.4px;
+  color: #bda984;
+}
+
+.mobilis-chamber-label {
+  border-bottom: 1px solid #c9ad7920;
+}
+
+.mobilis-chamber-footer {
+  border-top: 1px solid #c9ad7920;
+}
+
+.mobilis-chamber-footer strong {
+  color: var(--lab-green);
+}
+
+/* ========================================
+   CSS 3D SCENE
+   ======================================== */
+
+.mobilis-scene {
+  position: relative;
+  min-height: 520px;
+  isolation: isolate;
+  perspective: 1000px;
+
+  background:
+    linear-gradient(
+      #c9ad7908 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #c9ad7908 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+  overflow: hidden;
+}
+
+.mobilis-floor {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  top: 77%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotateX(65deg)
+    rotateZ(-15deg);
+
+  border: 1px solid #e4c38b45;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #8cddd019,
+    transparent 65%
+  );
+}
+
+.mobilis-floor-ring {
+  position: absolute;
+  top: 77%;
+  left: 50%;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+  border: 1px dashed #e4c38b50;
+
+  transform:
+    translate(-50%, -50%)
+    rotateX(65deg);
+}
+
+.ring-two {
+  width: 355px;
+  height: 355px;
+  border-style: solid;
+  border-color: #e4c38b20;
+}
+
+.ring-three {
+  width: 400px;
+  height: 400px;
+  border-color: #e4c38b12;
+}
+
+.mobilis-beam {
+  position: absolute;
+  width: 180px;
+  top: 10%;
+  bottom: 22%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    to top,
+    #8cddd022,
+    transparent
+  );
+
+  clip-path: polygon(
+    20% 0,
+    80% 0,
+    100% 100%,
+    0 100%
+  );
+
+  animation: lab-pulse 4s infinite;
+}
+
+/* Base of the reconstructed device */
+
+.mobilis-chassis {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+
+  width: 132px;
+  height: 235px;
+
+  transform:
+    translate(-50%, -50%)
+    translateY(150px)
+    rotateX(48deg)
+    rotateZ(-32deg);
+
+  background: linear-gradient(
+    135deg,
+    #29384a,
+    #111823
+  );
+
+  border: 2px solid #bba78a;
+  border-radius: 18px;
+
+  box-shadow:
+    5px 7px 0 #1a2432,
+    0 15px 40px #00000080;
+}
+
+.mobilis-scene.assembled .mobilis-chassis {
+  transform:
+    translate(-50%, -50%)
+    translateY(18px)
+    rotateX(22deg)
+    rotateZ(-12deg);
+}
+
+/* Individual floating parts */
+
+.mobilis-layer {
+  position: absolute;
+
+  top: 48%;
+  left: 50%;
+
+  width: 126px;
+  height: 225px;
+
+  z-index: var(--depth);
+
+  border-radius: 13px;
+  border: 1px solid var(--layer-color);
+
+  transform:
+    translate(-50%, -50%)
+    translateY(var(--offset))
+    rotateX(48deg)
+    rotateZ(-32deg);
+
+  background: color-mix(
+    in srgb,
+    var(--layer-color) 10%,
+    #0b1520
+  );
+
+  box-shadow:
+    3px 5px 0 #111d29,
+    0 0 25px
+      color-mix(
+        in srgb,
+        var(--layer-color) 12%,
+        transparent
+      );
+
+  transition:
+    transform 1s cubic-bezier(.16,1,.3,1),
+    box-shadow .35s,
+    background .35s;
+}
+
+.mobilis-layer.selected {
+  box-shadow:
+    3px 5px 0 #111d29,
+    0 0 30px var(--layer-color);
+}
+
+.mobilis-layer.installed {
+  transform:
+    translate(-50%, -50%)
+    translateY(var(--installed-offset))
+    rotateX(22deg)
+    rotateZ(-12deg);
+}
+
+.mobilis-layer-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: inherit;
+  overflow: hidden;
+  color: var(--layer-color);
+}
+
+.mobilis-layer-content > svg {
+  position: relative;
+
+  filter: drop-shadow(
+    0 0 8px var(--layer-color)
+  );
+}
+
+.layer-label {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+
+  font: 9px monospace;
+  color: var(--layer-color);
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   COMPONENT-SPECIFIC ARTWORK
+   ======================================== */
+
+.battery-cells {
+  position: absolute;
+  inset: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.battery-cells span {
+  flex: 1;
+  border: 1px solid #e4c38b50;
+
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    #e4c38b16,
+    transparent
+  );
+}
+
+.circuit-pattern {
+  position: absolute;
+  inset: 10px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9px,
+      #8bd6f530 9px 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 16px,
+      #8bd6f520 16px 17px
+    );
+
+  border: 1px solid #8bd6f530;
+}
+
+.touch-grid {
+  position: absolute;
+  inset: 5px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 8px,
+      #bba8e825 8px 9px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 8px,
+      #bba8e825 8px 9px
+    );
+}
+
+.layer-touch {
+  background: #bba8e812;
+}
+
+.screen-grid {
+  position: absolute;
+  inset: 8px;
+  border-radius: 7px;
+
+  background: linear-gradient(
+    145deg,
+    #8cddd025,
+    #0a101c 65%
+  );
+
+  border: 1px solid #8cddd040;
+}
+
+.layer-display {
+  background: #0b1520b0;
+}
+
+/* ========================================
+   PHONE AWAKENING
+   ======================================== */
+
+.phone-interface {
+  position: absolute;
+  inset: 7px;
+  padding: 15px 9px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  border-radius: 8px;
+
+  background:
+    radial-gradient(
+      circle at 20% 0%,
+      #294c68,
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #173344,
+      #081222
+    );
+
+  color: #a9f8e9;
+  animation: screen-awake 1s ease both;
+}
+
+.phone-interface strong {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.phone-interface small {
+  font: 6px monospace;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.phone-apps {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.phone-apps span {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 5px;
+
+  background: linear-gradient(
+    145deg,
+    #8cddd060,
+    #8bd6f520
+  );
+
+  border: 1px solid #8cddd040;
+}
+
+.phone-apps span:nth-child(3n + 2) {
+  background: #bba8e840;
+}
+
+.phone-apps span:nth-child(3n + 3) {
+  background: #e4c38b40;
+}
+
+@keyframes screen-awake {
+  from {
+    opacity: 0;
+    filter: brightness(1.5);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Running energy scanner */
+
+.mobilis-energy-pulse {
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  right: 15%;
+
+  height: 3px;
+  z-index: 15;
+
+  background: #8cddd0;
+
+  box-shadow:
+    0 0 15px #8cddd0,
+    0 0 35px #8cddd0;
+
+  animation: lab-scan 1.3s linear infinite;
+}
+
+@keyframes lab-scan {
+  from {
+    top: 10%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    top: 88%;
+    opacity: 0;
+  }
+}
+
+.mobilis-awakening {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+  border: 2px solid #8cddd0;
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  animation: lab-awaken 1.8s ease-out both;
+}
+
+@keyframes lab-awaken {
+  from {
+    scale: .5;
+    opacity: .8;
+  }
+
+  to {
+    scale: 4;
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   COMPONENT INVENTORY
+   ======================================== */
+
+.mobilis-controls {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.mobilis-section-label {
+  color: var(--lab-gold);
+  font: 10px monospace;
+  letter-spacing: 2px;
+}
+
+.mobilis-parts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mobilis-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+
+  padding: 13px;
+
+  background: #101823;
+  border: 1px solid #ffffff14;
+  border-radius: 6px;
+
+  color: var(--part-color);
+
+  transition:
+    background .2s,
+    border-color .2s,
+    transform .2s;
+}
+
+.mobilis-part:hover {
+  transform: translateY(-2px);
+}
+
+.mobilis-part.active,
+.mobilis-part.recovered {
+  border-color: color-mix(
+    in srgb,
+    var(--part-color) 45%,
+    transparent
+  );
+}
+
+.mobilis-part.active {
+  background: color-mix(
+    in srgb,
+    var(--part-color) 8%,
+    #101823
+  );
+}
+
+.mobilis-part > div {
+  flex: 1;
+}
+
+.mobilis-part strong {
+  display: block;
+  color: #e4e8ef;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mobilis-part small {
+  font: 9px monospace;
+  color: #8c9cb1;
+}
+
+/* ========================================
+   TECHNICAL INSPECTOR
+   ======================================== */
+
+.mobilis-inspector {
+  padding: 22px;
+
+  background: linear-gradient(
+    135deg,
+    #17212e,
+    #101722
+  );
+
+  border: 1px solid #ffffff15;
+  border-left: 2px solid var(--part-color);
+
+  border-radius: 5px;
+}
+
+.mobilis-inspector > svg {
+  color: var(--part-color);
+}
+
+.mobilis-inspector-label {
+  margin-top: 12px;
+  color: var(--part-color);
+  font: 9px monospace;
+  letter-spacing: 2px;
+}
+
+.mobilis-inspector h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 9px 0;
+}
+
+.mobilis-inspector p {
+  color: #c7ced9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mobilis-inspector p.mobilis-detail {
+  color: #97a5b9;
+  font-size: 12px;
+}
+
+.mobilis-install,
+.mobilis-complete {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  border: 0;
+  border-radius: 3px;
+
+  padding: 13px 15px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  background: var(--part-color);
+  color: #080e17;
+}
+
+.mobilis-install:disabled {
+  color: var(--part-color);
+  background: transparent;
+  outline: 1px solid var(--part-color);
+  cursor: default;
+}
+
+/* ========================================
+   DIAGNOSTIC TERMINAL
+   ======================================== */
+
+.mobilis-terminal {
+  padding: 15px;
+  border: 1px solid #8cddd025;
+  background: #050b11;
+  border-radius: 5px;
+
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.terminal-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #8cddd0;
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  margin-bottom: 15px;
+}
+
+.terminal-indicator {
+  margin-left: auto;
+
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8cddd0;
+
+  animation: lab-pulse 2s infinite;
+}
+
+.terminal-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #8190a5;
+  padding: 7px 0;
+}
+
+.terminal-line > strong {
+  margin-left: auto;
+}
+
+.terminal-line.passed {
+  color: #8cddd0;
+}
+
+.mobilis-power {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 16px;
+
+  color: #071612;
+  background: #8cddd0;
+  border: 1px solid #8cddd0;
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  box-shadow: 0 0 25px #8cddd020;
+}
+
+.mobilis-power:disabled {
+  background: #8cddd00f;
+  color: #91a8a2;
+  border-color: #8cddd025;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ========================================
+   MEMORY ACQUIRED
+   ======================================== */
+
+.mobilis-success {
+  padding: 22px;
+
+  background: radial-gradient(
+    ellipse at 0% 0%,
+    #e4c38b14,
+    transparent 80%
+  );
+
+  border: 1px solid #e4c38b50;
+  color: #e4c38b;
+
+  animation: lab-open .8s ease both;
+}
+
+.mobilis-success h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 25px;
+
+  margin: 10px 0;
+}
+
+.mobilis-success p {
+  color: #c8cbd1;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.mobilis-complete {
+  background: #e4c38b;
+  margin-top: 18px;
+}
+
+/* ========================================
+   FOOTER AND ACCESSIBILITY
+   ======================================== */
+
+.mobilis-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 25px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e4c38b20;
+  color: #9ba8bb;
+  font-size: 11px;
+}
+
+.mobilis-footer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 0;
+  background: transparent;
+  color: #e4c38b;
+}
+
+.mobilis-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mobilis-chassis {
+  transition: transform 1s ease;
+}
+
+@keyframes lab-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .35;
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 850px) {
+  .mobilis-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobilis-chamber {
+    position: relative;
+  }
+
+  .mobilis-status {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .mobilis-dialog {
+    width: 96vw;
+  }
+
+  .mobilis-lab {
+    padding: 15px;
+  }
+
+  .mobilis-identity strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .mobilis-heading h1 {
+    font-size: 2.6rem;
+  }
+
+  .mobilis-part {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .mobilis-part > svg {
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .mobilis-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobilis-dialog,
+  .mobilis-lab *,
+  .mobilis-lab *::before,
+  .mobilis-lab *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .mobilis-energy-pulse,
+  .mobilis-awakening {
+    display: none;
+  }
+}

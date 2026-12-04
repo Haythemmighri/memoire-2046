@@ -2,11 +2,19 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Radio, RotateCcw } from "lucide-react";
+import Museum from "./pages/Museum";
+import "./styles/cinematic.css";
 import "./App.css";
+import "./styles/animations.css";
 
 function App() {
   const [initialized, setInitialized] = useState(false);
 
+  if (initialized) {
+    return (
+      <Museum onBack={() => setInitialized(false)} />
+    );
+  }
   return (
     <main className="experience">
       <div className="background-grid" aria-hidden="true" />
